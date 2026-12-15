@@ -1,6 +1,6 @@
 # AgroGestion
 
-[![CI](https://github.com/cristianyesidmquiroga-tech/agrogestion/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cristianyesidmquiroga-tech/agrogestion/actions/workflows/ci.yml)
+[![CI](https://github.com/cristianyesidmquiroga-tech/agrogestion/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/cristianyesidmquiroga-tech/agrogestion/actions/workflows/ci.yml)
 
 <details>
 <summary><b>Read this in English</b></summary>
