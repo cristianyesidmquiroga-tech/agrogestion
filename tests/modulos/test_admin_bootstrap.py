@@ -1,7 +1,9 @@
 import pytest
+from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import Settings
 from app.core.security import verify_password
 from app.models import Usuario
 from scripts.bootstrap_admin import bootstrap_admin
@@ -40,3 +42,17 @@ async def test_falla_si_el_correo_configurado_ya_es_de_un_usuario_no_admin(
 
     with pytest.raises(RuntimeError, match="no es admin"):
         await bootstrap_admin(bd, "usuario@ejemplo.com", "Clave-segura-123")
+
+
+def test_admin_vacio_en_el_compose_se_lee_como_ausente(monkeypatch) -> None:
+    monkeypatch.setenv("ADMIN_EMAIL", "")
+    monkeypatch.setenv("ADMIN_PASSWORD", "")
+    ajustes = Settings(_env_file=None)
+    assert ajustes.admin_email is None
+    assert ajustes.admin_password is None
+
+
+def test_clave_de_admin_corta_no_arranca(monkeypatch) -> None:
+    monkeypatch.setenv("ADMIN_PASSWORD", "corta")
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)
