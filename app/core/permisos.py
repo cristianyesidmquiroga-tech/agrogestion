@@ -1,9 +1,9 @@
 """Qué funciones de la API puede usar un perfil, sacado de las mismas reglas que las protegen."""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 
 from fastapi.dependencies.models import Dependant
-from fastapi.routing import APIRoute
+from fastapi.routing import APIRoute, RouteContext, iter_route_contexts
 from starlette.routing import BaseRoute
 
 from app.dependencies import RequiereRol, current_user
@@ -19,7 +19,14 @@ def _dependencias(dep: Dependant) -> list[Dependant]:
     return salida
 
 
-def roles_permitidos(ruta: APIRoute) -> tuple[str, ...] | None:
+def rutas_api(rutas: Iterable[BaseRoute]) -> Iterator[RouteContext]:
+    """Rutas de la API documentadas, también las de los routers incluidos."""
+    for ruta in iter_route_contexts(list(rutas)):
+        if isinstance(ruta.original_route, APIRoute) and ruta.include_in_schema:
+            yield ruta
+
+
+def roles_permitidos(ruta: RouteContext) -> tuple[str, ...] | None:
     """Roles que exige la ruta, o None si no exige uno en particular."""
     for dep in _dependencias(ruta.dependant):
         if isinstance(dep.call, RequiereRol):
@@ -29,24 +36,23 @@ def roles_permitidos(ruta: APIRoute) -> tuple[str, ...] | None:
 
 def permisos_del_rol(rutas: Iterable[BaseRoute], rol: str) -> list[dict[str, str]]:
     salida: list[tuple[int, str, int, dict[str, str]]] = []
-    for ruta in rutas:
-        if not isinstance(ruta, APIRoute) or not ruta.include_in_schema:
-            continue
+    for ruta in rutas_api(rutas):
         roles = roles_permitidos(ruta)
         if roles is not None and rol not in roles:
             continue
         grupo = (ruta.tags or ["otros"])[0]
-        for metodo in sorted(ruta.methods):
+        path = ruta.path_format or ""
+        for metodo in sorted(ruta.methods or ()):
             salida.append(
                 (
                     int(str(grupo).split(".")[0]) if str(grupo)[:1].isdigit() else 99,
-                    ruta.path,
+                    path,
                     ORDEN_METODOS.get(metodo, 9),
                     {
                         "grupo": str(grupo),
                         "metodo": metodo,
-                        "ruta": ruta.path,
-                        "resumen": ruta.summary or ruta.name,
+                        "ruta": path,
+                        "resumen": ruta.summary or ruta.name or "",
                     },
                 )
             )
@@ -54,7 +60,7 @@ def permisos_del_rol(rutas: Iterable[BaseRoute], rol: str) -> list[dict[str, str
     return [item[3] for item in salida]
 
 
-def acceso_de(ruta: APIRoute) -> list[str]:
+def acceso_de(ruta: RouteContext) -> list[str]:
     roles = roles_permitidos(ruta)
     if roles is not None:
         return list(roles)

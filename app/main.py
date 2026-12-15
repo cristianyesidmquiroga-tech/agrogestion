@@ -3,14 +3,13 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
-from fastapi.routing import APIRoute
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 
 from app.core.config import get_settings
 from app.core.etiquetas import ETIQUETAS
 from app.core.exceptions import registrar_manejadores
-from app.core.permisos import acceso_de
+from app.core.permisos import acceso_de, rutas_api
 from app.core.registro import configurar_registro, instalar
 from app.routers import (
     auth,
@@ -143,10 +142,9 @@ def _esquema(app: FastAPI) -> dict[str, Any]:
         routes=app.routes,
         tags=app.openapi_tags,
     )
-    for ruta in app.routes:
-        if isinstance(ruta, APIRoute) and ruta.include_in_schema:
-            for metodo in ruta.methods:
-                esquema["paths"][ruta.path][metodo.lower()]["x-roles"] = acceso_de(ruta)
+    for ruta in rutas_api(app.routes):
+        for metodo in ruta.methods or ():
+            esquema["paths"][ruta.path_format][metodo.lower()]["x-roles"] = acceso_de(ruta)
     app.openapi_schema = esquema
     return esquema
 
