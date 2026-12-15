@@ -19,7 +19,7 @@ API REST de AgroGestión en FastAPI, PostgreSQL 16, SQLAlchemy 2.0 y `asyncpg`: 
 - Archivos de código de máximo 700 líneas y casi sin comentarios.
 - Todo lo nuevo entra con sus pruebas en `tests/` (por módulo, por rol y por vista); una tarea solo se cierra con las pruebas en verde y su salida pegada en el PR.
 - El `.env` real no se sube. Cada variable nueva va documentada en `.env.example`; si falta un secreto (`JWT_SECRET`, `FIELD_ENCRYPTION_KEY`), la app no arranca.
-- Dependencias con versión fija en `requirements.txt`; se actualizan solo con aprobación.
+- Dependencias con versión fija en `requisitos/requirements.txt`; se actualizan solo con aprobación.
 
 ## Reglas de la API
 
