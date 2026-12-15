@@ -1,0 +1,16 @@
+{
+  "ignorar": {
+    "raiz": [
+      { "ruta": "Dockerfile", "motivo": "Coolify construye la imagen desde la raíz; se mueve a docker/ cuando se cambie la ruta en Coolify" },
+      { "ruta": ".dockerignore", "motivo": "acompaña al Dockerfile de la raíz que usa Coolify; se mueve junto con él" },
+      { "ruta": "docker-compose.yml", "motivo": "Coolify despliega este compose desde la raíz; se mueve a docker/ cuando se cambie la ruta en Coolify" },
+      { "ruta": "docker-entrypoint.sh", "motivo": "el Dockerfile de Coolify lo copia desde la raíz y corre las migraciones al arrancar" },
+      { "ruta": "alembic.ini", "motivo": "el entrypoint de producción corre alembic upgrade head, que lee alembic.ini de la carpeta actual" },
+      { "ruta": ".env.example", "motivo": "plantilla del .env que pydantic-settings lee en la raíz; scripts/iniciar_local.bat la copia ahí" },
+      { "ruta": ".gitleaksignore", "motivo": "gitleaks y gitleaks-action solo leen este archivo en la raíz del repo" }
+    ],
+    "lineas": [
+      { "ruta": "docs/dart/lib/modelos.dart", "motivo": "generado por scripts/exportar_contrato.py desde openapi.json; el CI verifica que no se edite a mano" }
+    ]
+  }
+}
