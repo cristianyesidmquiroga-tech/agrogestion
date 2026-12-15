@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 
 if not exist ".env" (
     echo Preparando la configuracion local...
@@ -27,7 +27,7 @@ if errorlevel 1 goto error_secret
 ".venv\Scripts\python.exe" -c "import fastapi, uvicorn, sqlalchemy, alembic, aiosqlite, asyncpg" >nul 2>&1
 if errorlevel 1 (
     echo Instalando dependencias. Esto puede tardar la primera vez...
-    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+    ".venv\Scripts\python.exe" -m pip install -r requisitos\requirements.txt
     if errorlevel 1 goto error_dependencies
 )
 

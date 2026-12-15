@@ -7,7 +7,7 @@ API REST de AgroGestión en FastAPI, PostgreSQL 16, SQLAlchemy 2.0 y `asyncpg`: 
 - Instalar: `python -m pip install -e ".[dev]"` (Python 3.12).
 - Correr en local: `alembic upgrade head` y `uvicorn app.main:app --host 127.0.0.1 --reload`. Datos de ejemplo en SQLite: `python -m scripts.demo`.
 - Probar todo: `python -m pytest` (corre `tests/modulos`, `tests/roles`, `tests/vistas`, `tests/e2e` y `tests/test_health.py`).
-- Calidad, igual que el CI: `ruff check .`, `mypy app`, `bandit -r app -ll` y `python -m scripts.exportar_contrato --verificar`. En Windows, `./verificar.ps1` corre todo junto.
+- Calidad, igual que el CI: `ruff check .`, `mypy app`, `bandit -r app -ll` y `python -m scripts.exportar_contrato --verificar`. En Windows, `./scripts/verificar.ps1` corre todo junto y frena en el primer fallo.
 - Entregar: `node ~/repos/herramientas/skills/git/entregar.js "tipo: descripción" --probar "python -m pytest"`.
 
 ## Reglas
@@ -19,7 +19,7 @@ API REST de AgroGestión en FastAPI, PostgreSQL 16, SQLAlchemy 2.0 y `asyncpg`: 
 - Archivos de código de máximo 700 líneas y casi sin comentarios.
 - Todo lo nuevo entra con sus pruebas en `tests/` (por módulo, por rol y por vista); una tarea solo se cierra con las pruebas en verde y su salida pegada en el PR.
 - El `.env` real no se sube. Cada variable nueva va documentada en `.env.example`; si falta un secreto (`JWT_SECRET`, `FIELD_ENCRYPTION_KEY`), la app no arranca.
-- Dependencias con versión fija en `requirements.txt`; se actualizan solo con aprobación.
+- Dependencias con versión fija en `requisitos/requirements.txt`; se actualizan solo con aprobación.
 
 ## Reglas de la API
 
@@ -42,4 +42,4 @@ API REST de AgroGestión en FastAPI, PostgreSQL 16, SQLAlchemy 2.0 y `asyncpg`: 
 - `docs/`: contrato para el cliente móvil (`openapi.json`, `mobile_api_contract.md`, clases Dart), base de datos y colección de Postman.
 - `tests/`: `modulos/`, `roles/<perfil>/`, `vistas/<pantalla>/` y `e2e/`.
 - `Dockerfile`, `docker-compose.yml` y `docker-entrypoint.sh`: imagen para Coolify; al arrancar aplica migraciones, carga datos base y crea el admin.
-- `iniciar_local.bat`: arranque local en Windows con doble clic.
+- `scripts/iniciar_local.bat`: arranque local en Windows con doble clic.

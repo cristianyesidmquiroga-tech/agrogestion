@@ -7,7 +7,7 @@
 
 REST API for crop and livestock management built with FastAPI, PostgreSQL 16, SQLAlchemy 2.0 and `asyncpg`. It covers farms and plots, a crop catalogue with profiles, plantings and cycles, plant counts, nursery batches, adverse events, knowledge base, assistant, regional news, labour, inputs, harvests, processes, accounting and livestock, plus application-wide statistics for the administrator (`/usuarios` and `/estadisticas`).
 
-Quick start: copy `.env.example` to `.env`, run `python -m pip install -e ".[dev]"`, then `alembic upgrade head` and `uvicorn app.main:app --reload`. Interactive docs are served at `/docs` with a login panel. Run `./verificar.ps1` before every pull request.
+Quick start: copy `.env.example` to `.env`, run `python -m pip install -e ".[dev]"`, then `alembic upgrade head` and `uvicorn app.main:app --reload`. Interactive docs are served at `/docs` with a login panel. Run `./scripts/verificar.ps1` before every pull request.
 
 </details>
 
@@ -23,7 +23,7 @@ API REST para la gestión de cultivos y ganadería con FastAPI, PostgreSQL 16, S
 4. Ejecutar: `uvicorn app.main:app --reload`.
 5. Datos de ejemplo en SQLite: `python -m scripts.demo` (usa `SEED_PASSWORD` del `.env`).
 
-En Windows, ejecute `iniciar_local.bat` con doble clic. La primera vez crea `.env` con una clave JWT aleatoria, prepara `.venv` e instala las dependencias; luego aplica las migraciones, prepara `admin@demo.com` con contraseña `1234` y arranca FastAPI. La contraseña se restablece en cada arranque local y no debe usarse en producción. Requiere Python 3.12 o superior y conexión a internet para instalar dependencias.
+En Windows, ejecute `scripts/iniciar_local.bat` con doble clic. La primera vez crea `.env` con una clave JWT aleatoria, prepara `.venv` e instala las dependencias; luego aplica las migraciones, prepara `admin@demo.com` con contraseña `1234` y arranca FastAPI. La contraseña se restablece en cada arranque local y no debe usarse en producción. Requiere Python 3.12 o superior y conexión a internet para instalar dependencias.
 
 ### Administrador inicial en Coolify
 
@@ -40,4 +40,4 @@ La documentación interactiva está en `/docs`: inicie sesión en el panel super
 - `tests/modulos`, `tests/roles`, `tests/vistas`: pruebas por módulo, por rol y por pantalla.
 - `docs/`: contrato de la API para el cliente móvil, generado con `python -m scripts.exportar_contrato`.
 
-Antes de cada Pull Request: `./verificar.ps1` (pytest, ruff, mypy, bandit y verificación del contrato).
+Antes de cada Pull Request: `./scripts/verificar.ps1` (pytest, ruff, mypy, bandit y verificación del contrato).

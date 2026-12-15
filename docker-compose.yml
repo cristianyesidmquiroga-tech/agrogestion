@@ -30,6 +30,7 @@ services:
       ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-https://agrogestion.proyecto.sbs}"
       ALERT_ALLOWED_HOSTS: ${ALERT_ALLOWED_HOSTS:-}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      # seguridad-ok: opcional, vacío se lee como ausente y se omite crear el admin; sin clave por defecto
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     expose:
       - "8000"

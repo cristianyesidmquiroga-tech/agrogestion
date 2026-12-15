@@ -22,7 +22,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.12' }
-      - run: pip install -r requirements.txt
+      - run: pip install -r requisitos/requirements.txt
       - run: pip install -e . --no-deps
       - run: python -m scripts.exportar_contrato --verificar
       - run: ruff check .
@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.12' }
-      - run: pip install -r requirements.txt
+      - run: pip install -r requisitos/requirements.txt
       - run: pip install -e . --no-deps
       - run: pytest tests/modulos tests/test_health.py --cov=app --cov-report=term-missing
 
@@ -49,7 +49,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.12' }
-      - run: pip install -r requirements.txt
+      - run: pip install -r requisitos/requirements.txt
       - run: pip install -e . --no-deps
       - run: pytest tests/roles
 
@@ -59,7 +59,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.12' }
-      - run: pip install -r requirements.txt
+      - run: pip install -r requisitos/requirements.txt
       - run: pip install -e . --no-deps
       - run: pytest tests/vistas
 
@@ -70,6 +70,6 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.12' }
-      - run: pip install -r requirements.txt
+      - run: pip install -r requisitos/requirements.txt
       - run: pip install -e . --no-deps
       - run: pytest tests/e2e
