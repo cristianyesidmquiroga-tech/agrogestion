@@ -1,6 +1,6 @@
 # Versiones fijas: con rangos abiertos cada quien instala algo distinto.
 
-fastapi==0.115.6
+fastapi==0.168.1
 uvicorn[standard]==0.34.0
 pydantic==2.10.4
 pydantic-settings==2.7.0
@@ -14,6 +14,7 @@ cryptography==51.0.1
 httpx==0.28.1
 
 # Dependencias de las de arriba, fijadas por avisos de seguridad
+starlette==1.10.0
 anyio==4.16.0
 certifi==2026.11.20
 idna==3.22

@@ -1,6 +1,6 @@
-from fastapi.routing import APIRoute
 from httpx import AsyncClient
 
+from app.core.permisos import rutas_api
 from tests.conftest import CLAVE_PRUEBA, Fabrica
 
 ROLES = ("admin", "agricultor", "contador", "experto")
@@ -71,10 +71,8 @@ async def test_la_lista_coincide_con_lo_que_la_api_realmente_permite(
 ) -> None:
     rutas = [
         r.path
-        for r in cliente._transport.app.routes  # type: ignore[attr-defined]
-        if isinstance(r, APIRoute)
-        and r.include_in_schema
-        and "GET" in r.methods
+        for r in rutas_api(cliente._transport.app.routes)  # type: ignore[attr-defined]
+        if "GET" in (r.methods or ())
         and "{" not in r.path
         and r.path.startswith("")
     ]

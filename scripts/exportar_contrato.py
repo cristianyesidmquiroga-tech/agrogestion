@@ -24,8 +24,9 @@ os.environ.setdefault("RATE_LIMIT", "1000000")
 
 from fastapi import FastAPI
 from fastapi.dependencies.models import Dependant
-from fastapi.routing import APIRoute
+from fastapi.routing import RouteContext
 
+from app.core.permisos import rutas_api
 from app.dependencies import RequiereRol, current_user
 from app.main import ETIQUETAS, create_app
 
@@ -116,7 +117,7 @@ def _dependencias(dep: Dependant) -> list[Dependant]:
     return salida
 
 
-def roles_de(ruta: APIRoute) -> str:
+def roles_de(ruta: RouteContext) -> str:
     dependencias = _dependencias(ruta.dependant)
     for d in dependencias:
         if isinstance(d.call, RequiereRol):
@@ -133,12 +134,11 @@ def pantalla_de(path: str) -> str:
     return ""
 
 
-def _rutas(app: FastAPI) -> list[tuple[str, str, APIRoute]]:
+def _rutas(app: FastAPI) -> list[tuple[str, str, RouteContext]]:
     filas = []
-    for r in app.routes:
-        if isinstance(r, APIRoute) and r.include_in_schema:
-            for metodo in sorted(r.methods):
-                filas.append((r.path, metodo.lower(), r))
+    for r in rutas_api(app.routes):
+        for metodo in sorted(r.methods or ()):
+            filas.append((r.path_format, metodo.lower(), r))
     return filas
 
 
